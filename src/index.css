@@ -1,0 +1,117 @@
+:root {
+  color-scheme: light dark;
+  --bg: light-dark(#ffffff, #0d0f1c);
+  --tint: light-dark(#eef0ff, #14182f);
+  --surf: light-dark(#ffffff, #151829);
+  --ink: light-dark(#12141c, #eceef8);
+  --mute: light-dark(#5a5e72, #a3a7be);
+  --line: light-dark(#e2e4ee, #272b45);
+  --dot: light-dark(#dde0ef, #1c2038);
+
+  --blue: #2234d8;
+  --blue-d: #1a28ad;
+  --blue-t: light-dark(#2234d8, #93a0ff);
+  --blue-s: light-dark(#e6e9ff, #222a5e);
+
+  --sun: #ffc83d;
+  --sun-d: #e9ac12;
+  --sun-s: light-dark(#fff3cf, #3a3115);
+  --sun-t: light-dark(#8a5d00, #ffd56b);
+
+  --ok: light-dark(#0f7a49, #5fd49a);
+  --ok-s: light-dark(#dbf5e7, #16342a);
+  --red: #e0384a;
+  --red-t: light-dark(#c62337, #ff8a97);
+  --red-s: light-dark(#fde6e9, #3d1a20);
+
+  --sh: 0 1px 0 rgba(18, 20, 28, 0.04), 0 18px 40px -22px rgba(34, 52, 216, 0.38);
+  --r-l: 24px;
+  --r-m: 16px;
+  --r-s: 12px;
+
+  --fd: "Unbounded", ui-rounded, system-ui, sans-serif;
+  --fb: "Instrument Sans", system-ui, -apple-system, sans-serif;
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font: 16px/1.55 var(--fb);
+  background: var(--bg) radial-gradient(var(--dot) 1px, transparent 1.3px) 0 0 / 22px 22px;
+  color: var(--ink);
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+h1,
+h2,
+h3,
+.font-brand {
+  font-family: var(--fd);
+  font-weight: 600;
+  line-height: 1.08;
+  margin: 0;
+  letter-spacing: -0.01em;
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+a {
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 3px solid var(--sun);
+  outline-offset: 2px;
+  border-radius: 8px;
+}
+
+::selection {
+  background: var(--blue);
+  color: #fff;
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--blue);
+  border-radius: 50rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
