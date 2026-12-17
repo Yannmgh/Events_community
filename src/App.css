@@ -424,6 +424,7 @@ textarea.in {
   text-decoration: none;
   display: inline-flex;
   align-items: center;
+  white-space: nowrap;
 }
 .links a:hover {
   color: var(--ink);
@@ -2381,20 +2382,28 @@ fieldset.grp legend i {
   position: relative;
   aspect-ratio: 16 / 9;
   background: var(--tint);
+  overflow: hidden;
 }
 .cov.big {
   aspect-ratio: 21 / 8;
   border-radius: var(--r-l);
-  overflow: hidden;
+}
+.cov.big img {
+  /* Les images soumises par les organisateurs sont souvent plus hautes que
+     larges (ex. portrait) ; recadrer au centre coupe le sujet principal dans
+     ce format très large. On recadre plus haut pour garder le sujet visible. */
+  object-position: center 20%;
 }
 .cov img {
+  position: absolute;
+  inset: 0;
   width: 100%;
   height: 100%;
   object-fit: cover;
 }
 .cov-ph {
-  width: 100%;
-  height: 100%;
+  position: absolute;
+  inset: 0;
   display: grid;
   place-items: center;
   color: var(--mute);
@@ -2575,9 +2584,11 @@ fieldset.grp legend i {
 .reg {
   grid-column: 2;
   grid-row: 1 / span 2;
+  align-self: start;
   position: sticky;
   top: 90px;
   display: grid;
+  align-content: start;
   gap: 16px;
 }
 .rg-p {
@@ -2643,6 +2654,9 @@ fieldset.grp legend i {
   padding: 0;
   display: grid;
   gap: 14px;
+}
+.forum > .empty {
+  margin-bottom: 20px;
 }
 .post {
   display: flex;

@@ -65,7 +65,7 @@ function MessagesPage() {
                 </div>
             )}
 
-            {status === "succeeded" && list.length > 0 && (
+            {list.length > 0 && (
                 <ul className="mlist">
                     {list.map((item) => {
                         const name = tab === "received" ? item.sender_pseudo : item.receiver_pseudo

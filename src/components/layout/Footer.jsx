@@ -28,6 +28,9 @@ function Footer() {
                                 <Link to="/">Accueil</Link>
                             </li>
                             <li>
+                                <Link to="/events">Événements</Link>
+                            </li>
+                            <li>
                                 <Link to="/contact">Contact</Link>
                             </li>
                         </ul>

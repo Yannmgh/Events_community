@@ -16,7 +16,7 @@ function EditEventPage() {
     const navigate = useNavigate()
     const showToast = useToast()
     const user = useSelector((state) => state.auth.user)
-    const { item: event, status } = useSelector((state) => state.events.detail)
+    const { item: event } = useSelector((state) => state.events.detail)
     const { saveStatus, saveError } = useSelector((state) => state.events)
 
     useDocumentTitle("Modifier l'événement")
@@ -25,7 +25,7 @@ function EditEventPage() {
         dispatch(fetchEventDetail(id))
     }, [dispatch, id])
 
-    if (status === "loading" || !event) {
+    if (!event) {
         return (
             <main className="wrap page">
                 <div className="spin">

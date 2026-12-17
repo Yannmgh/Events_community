@@ -99,7 +99,7 @@ function MySkillPage() {
                     {mineStatus === "succeeded" && skills.length === 0 && (
                         <div className="empty">Vous ne proposez encore aucune compétence. Ajoutez la première avec le formulaire.</div>
                     )}
-                    {mineStatus === "succeeded" && skills.length > 0 && (
+                    {skills.length > 0 && (
                         <div className="klist">
                             {skills.map((skill) => (
                                 <article className="sk" key={skill.id}>

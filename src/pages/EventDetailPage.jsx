@@ -104,6 +104,9 @@ function RegistrationPanel({ event, user, registered }) {
             setJustRegistered(true)
             showToast("Inscription confirmée.")
             dispatch(fetchEventDetail(event.id))
+            if (user) {
+                dispatch(fetchEvents({ target: "myRegistrations", filters: { registered_user_id: user.id } }))
+            }
         } catch (message) {
             showToast(typeof message === "string" ? message : "Impossible de vous inscrire.", "error")
         }
@@ -146,17 +149,12 @@ function RegistrationPanel({ event, user, registered }) {
         )
     } else if (full) {
         body = (
-            <>
-                <div className="state full">
-                    <span className="si2">
-                        <FiUsers size={26} />
-                    </span>
-                    <b>Cet événement est complet</b>
-                </div>
-                <button type="button" className="btn btn-p btn-full" disabled>
-                    Complet
-                </button>
-            </>
+            <div className="state full">
+                <span className="si2">
+                    <FiUsers size={26} />
+                </span>
+                <b>Cet événement est complet</b>
+            </div>
         )
     } else if (!user) {
         body = (
@@ -302,7 +300,7 @@ function EventDetailPage() {
         )
     }
 
-    if (status === "loading" || !event) {
+    if (!event) {
         return (
             <main className="wrap page">
                 <div className="spin">
@@ -402,12 +400,12 @@ function EventDetailPage() {
                 <RegistrationPanel event={event} user={user} registered={registered} />
 
                 <div className="evbody">
-                    <section className="intro">
+                    <section className="intro pan">
                         <h2>Présentation</h2>
                         <p>{event.introduction}</p>
                     </section>
 
-                    <section className="forum">
+                    <section className="forum pan">
                         <div className="ph">
                             <div>
                                 <h2>

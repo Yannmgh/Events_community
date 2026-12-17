@@ -31,7 +31,7 @@ const NAV_PUBLIC = [
 const NAV_AUTH = [
     { to: "/dashboard", label: "Dashboard", icon: FiGrid },
     { to: "/skills", label: "Compétences", icon: FiTag },
-    { to: "/contacts", label: "Contacts", icon: FiUsers },
+    { to: "/contacts", label: "Réseau", icon: FiUsers },
     { to: "/messages", label: "Messages", icon: FiMessageCircle },
 ]
 
