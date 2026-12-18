@@ -20,7 +20,9 @@ export async function apiRequest(endpoint, options = {}) {
     const data = await response.json().catch(() => null)
 
     if (!response.ok) {
-        throw new Error(data?.message || "Une erreur est survenue. Veuillez réessayer.")
+        const error = new Error(data?.message || "Une erreur est survenue. Veuillez réessayer.")
+        error.status = response.status
+        throw error
     }
 
     return data

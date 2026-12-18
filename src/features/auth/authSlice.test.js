@@ -66,11 +66,24 @@ describe("authSlice reducer", () => {
         expect(state.status).toBe("idle")
     })
 
-    it("fetchMe: rejected logs the user out locally (clears user and token)", () => {
+    it("fetchMe: rejected with a 401 logs the user out locally (clears user and token)", () => {
         const loggedIn = { ...initialState, user: { id: 60 }, token: "abc123" }
-        const state = reducer(loggedIn, { type: "auth/fetchMe/rejected", payload: "Token invalide" })
+        const state = reducer(loggedIn, {
+            type: "auth/fetchMe/rejected",
+            payload: { message: "Token invalide", status: 401 },
+        })
         expect(state.user).toBeNull()
         expect(state.token).toBeNull()
+    })
+
+    it("fetchMe: rejected with a non-401 error (network/server hiccup) keeps the session", () => {
+        const loggedIn = { ...initialState, user: { id: 60 }, token: "abc123" }
+        const state = reducer(loggedIn, {
+            type: "auth/fetchMe/rejected",
+            payload: { message: "Une erreur est survenue. Veuillez réessayer.", status: 500 },
+        })
+        expect(state.user).toEqual({ id: 60 })
+        expect(state.token).toBe("abc123")
     })
 
     it("updateProfile: fulfilled merges the returned fields into the current user", () => {

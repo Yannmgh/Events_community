@@ -90,7 +90,11 @@ export const fetchMe = createAsyncThunk(
             persistUser(user)
             return user
         } catch (error) {
-            return rejectWithValue(error.message)
+            // On ne déconnecte localement que si le token est réellement invalide (401) :
+            // une panne réseau/serveur passagère ne doit pas effacer la session de l'utilisateur
+            // (vérifié en direct : un simple aléa de disponibilité de l'API suffisait sinon à
+            // vider le token en pleine navigation).
+            return rejectWithValue({ message: error.message, status: error.status })
         }
     }
 )
@@ -174,11 +178,13 @@ const authSlice = createSlice({
             .addCase(fetchMe.fulfilled, (state, action) => {
                 state.user = action.payload
             })
-            .addCase(fetchMe.rejected, (state) => {
-                state.user = null
-                state.token = null
-                setToken(null)
-                persistUser(null)
+            .addCase(fetchMe.rejected, (state, action) => {
+                if (action.payload?.status === 401) {
+                    state.user = null
+                    state.token = null
+                    setToken(null)
+                    persistUser(null)
+                }
             })
             .addCase(updateProfile.pending, (state) => {
                 state.updateStatus = "loading"

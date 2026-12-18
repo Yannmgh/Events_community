@@ -30,6 +30,19 @@
   padding-inline: clamp(20px, 3vw, 72px);
 }
 
+/* .page possède le rythme vertical de toute page : chaque section de premier
+   niveau (pagehead, grille de contenu, panneaux...) est espacée uniformément
+   via ce gap, au lieu que chaque section déclare sa propre marge (ce qui
+   finissait par être oublié par endroits, d'où des blocs collés). */
+.page {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+.page > .alert {
+  margin-bottom: 0;
+}
+
 main.page {
   padding-block: clamp(28px, 5vw, 56px) 72px;
 }
@@ -355,7 +368,6 @@ textarea.in {
   align-items: flex-end;
   justify-content: space-between;
   gap: 16px;
-  margin-bottom: 28px;
   flex-wrap: wrap;
 }
 .pagehead h1 {
@@ -1420,7 +1432,6 @@ fieldset.grp legend i {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 16px;
-  margin-top: 20px;
 }
 .sct {
   display: flex;
@@ -1798,7 +1809,6 @@ fieldset.grp legend i {
   border: 1px solid color-mix(in srgb, var(--sun) 50%, transparent);
   border-radius: var(--r-l);
   padding: 20px 22px;
-  margin-bottom: 22px;
 }
 .reqs h2 {
   font-size: 17px;
@@ -1940,7 +1950,6 @@ fieldset.grp legend i {
   justify-content: space-between;
   gap: 12px;
   flex-wrap: wrap;
-  margin-bottom: 18px;
 }
 .tabs {
   display: inline-flex;
@@ -2262,7 +2271,6 @@ fieldset.grp legend i {
   color: var(--mute);
   font-weight: 600;
   font-size: 14.5px;
-  margin-bottom: 18px;
   text-decoration: none;
 }
 .back:hover {
