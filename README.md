@@ -9,6 +9,7 @@ Le projet s'appuie sur une **API REST réelle** fournie par l'école (pas de bac
 - [Stack technique](#stack-technique)
 - [Fonctionnalités](#fonctionnalités)
 - [Ce qui est simulé (pas d'endpoint fourni)](#ce-qui-est-simulé-pas-dendpoint-fourni)
+- [Comptes de démonstration](#comptes-de-démonstration)
 - [Installation et lancement](#installation-et-lancement)
 - [Tests](#tests)
 - [Structure du projet](#structure-du-projet)
@@ -54,6 +55,16 @@ Trois fonctionnalités demandées par le TP n'ont pas d'endpoint documenté dans
 - **Demande de retrait des revenus générés** (dashboard organisateur) : bouton fonctionnel mais sans appel réseau réel.
 
 Chacun de ces trois endroits est clairement commenté dans le code source à cet effet.
+
+## Comptes de démonstration
+
+Ces comptes sont des comptes de test dédiés (pas de données personnelles réelles), fournis pour pouvoir explorer l'application sans créer de compte :
+
+| Rôle | Identifiant | Mot de passe |
+| --- | --- | --- |
+| Admin | `evtest01` | `Password123` |
+| Organisateur (premium) | `evtest02` | `Password123` |
+| Membre (premium) | `marie.caron` | `Password123` |
 
 ## Installation et lancement
 
